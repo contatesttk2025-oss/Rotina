@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C1917">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Leo · Rotina Diária</title>
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkxlbyDCtyBSb3RpbmEgRGlcdTAwZTFyaWEiLAogICJzaG9ydF9uYW1lIjogIlJvdGluYSIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzFDMTkxNyIsCiAgInRoZW1lX2NvbG9yIjogIiMxQzE5MTciCn0=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --tinta: #1C1917;
+  --bone: #F5F0E8;
+  --latao: #B5862A;
+  --pedra: #8A8078;
+  --carvao: #2E2A25;
+  --branco: #FDFAF5;
+  --verde: #5A8A5A;
+  --roxo: #7A5A8A;
+  --azul: #4A6FA5;
+  --terracota: #A05A4A;
+  --teal: #4A7A7A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--tinta);
+  color: var(--bone);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(28,25,23,0.97);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(181,134,42,0.15);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: var(--pedra);
+  cursor: pointer;
+  padding: 6px 20px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.nav-btn.active { color: var(--latao); }
+.nav-btn svg { width: 22px; height: 22px; }
+.nav-btn span { font-size: 10px; letter-spacing: 0.05em; font-weight: 400; }
+
+/* ── PÁGINAS ── */
+.page { display: none; padding-bottom: 90px; }
+.page.active { display: block; }
+
+/* ── HEADER PADRÃO ── */
+.page-header {
+  padding: 48px 24px 32px;
+  border-bottom: 1px solid rgba(181,134,42,0.1);
+  margin-bottom: 8px;
+}
+
+.page-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--latao);
+  margin-bottom: 8px;
+}
+
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.page-title em { font-style: italic; color: var(--latao); }
+
+.page-sub {
+  font-size: 13px;
+  color: var(--pedra);
+  margin-top: 6px;
+}
+
+/* ══════════════════════════════
+   PÁGINA 1 — DASHBOARD
+══════════════════════════════ */
+#dashboard .greeting-block {
+  padding: 32px 24px 0;
+}
+
+.greeting-nome {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+}
+
+.greeting-frase {
+  font-size: 13px;
+  color: var(--pedra);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* Progresso geral */
+.progress-ring-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 40px 24px 0;
+}
+
+.ring-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.ring-svg { transform: rotate(-90deg); }
+
+.ring-bg { fill: none; stroke: rgba(181,134,42,0.12); stroke-width: 8; }
+.ring-fill {
+  fill: none;
+  stroke: var(--latao);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 408;
+  stroke-dashoffset: 408;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ring-pct {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 300;
+  color: var(--bone);
+  line-height: 1;
+}
+
+.ring-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--pedra);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Cards de área */
+.area-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 24px;
+}
+
+.area-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(181,134,42,0.1);
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.area-card:hover { background: rgba(181,134,42,0.07); }
+
+.area-card-icon { font-size: 20px; margin-bottom: 8px; }
+.area-card-nome {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--bone);
+  margin-bottom: 6px;
+}
+
+.mini-bar-outer {
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  height: 3px;
+  overflow: hidden;
+}
+
+.mini-bar-inner {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--latao);
+  transition: width 0.6s ease;
+}
+
+.area-card-pct {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--pedra);
+  margin-top: 4px;
+}
+
+/* Identidade no dashboard */
+.identidade-card {
+  margin: 0 24px 24px;
+  background: rgba(181,134,42,0.08);
+  border: 1px solid rgba(181,134,42,0.2);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.identidade-card-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--latao);
+  margin-bottom: 10px;
+}
+
+.identidade-card-frase {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--bone);
+}
+
+/* Streak */
+.streak-row {
+  display: flex;
+  gap: 12px;
+  padding: 0 24px 24px;
+}
+
+.streak-box {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(181,134,42,0.1);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+
+.streak-numero {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--latao);
+  line-height: 1;
+}
+
+.streak-label {
+  font-size: 11px;
+  color: var(--pedra);
+  margin-top: 4px;
+}
+
+/* ══════════════════════════════
+   PÁGINA 2 — ROTINA (manhã/noite)
+══════════════════════════════ */
+.turno-toggle {
+  display: flex;
+  gap: 0;
+  margin: 0 24px 24px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.turno-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--pedra);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.turno-btn.active {
+  background: var(--latao);
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.rotina-lista {
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rotina-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(181,134,42,0.1);
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.rotina-item.done {
+  background: rgba(181,134,42,0.08);
+  border-color: rgba(181,134,42,0.25);
+}
+
+.rotina-check {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--pedra);
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: transparent;
+  transition: all 0.2s;
+}
+
+.rotina-item.done .rotina-check {
+  background: var(--latao);
+  border-color: var(--latao);
+  color: var(--tinta);
+}
+
+.rotina-item.done .rotina-nome {
+  text-decoration: line-through;
+  color: var(--pedra);
+}
+
+.rotina-info { flex: 1; }
+
+.rotina-nome {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--bone);
+  margin-bottom: 2px;
+}
+
+.rotina-desc {
+  font-size: 11px;
+  color: var(--pedra);
+}
+
+.rotina-tempo {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--pedra);
+  flex-shrink: 0;
+}
+
+.rotina-progresso {
+  margin: 16px 24px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  height: 4px;
+  overflow: hidden;
+}
+
+.rotina-progresso-fill {
+  height: 100%;
+  background: var(--latao);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* ══════════════════════════════
+   PÁGINA 3 — TRACKER HÁBITOS
+══════════════════════════════ */
+.semana-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px 24px;
+}
+
+.semana-nav button {
+  background: none;
+  border: 1px solid rgba(181,134,42,0.2);
+  color: var(--latao);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.semana-nav button:hover { background: rgba(181,134,42,0.1); }
+
+.semana-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--pedra);
+  text-transform: uppercase;
+}
+
+.dias-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px 20px;
+  gap: 4px;
+}
+
+.dia-col {
+  flex: 1;
+  text-align: center;
+}
+
+.dia-nome {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--pedra);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.dia-num {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--bone);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.dia-num.hoje {
+  background: var(--latao);
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.habitos-lista {
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.habito-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(7, 32px);
+  gap: 4px;
+  align-items: center;
+}
+
+.habito-nome-row {
+  font-size: 13px;
+  color: var(--bone);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 8px;
+}
+
+.habito-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(181,134,42,0.2);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: transparent;
+  margin: 0 auto;
+}
+
+.habito-dot.marcado {
+  background: var(--latao);
+  border-color: var(--latao);
+  color: var(--tinta);
+}
+
+.habito-dot.futuro {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Seção de hábitos por área */
+.habito-section-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--latao);
+  padding: 20px 24px 8px;
+}
+
+/* ══════════════════════════════
+   PÁGINA 4 — DIÁRIO
+══════════════════════════════ */
+.diario-data {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--pedra);
+  padding: 0 24px 20px;
+  letter-spacing: 0.1em;
+}
+
+.perguntas-lista {
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pergunta-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(181,134,42,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pergunta-label {
+  padding: 14px 16px 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--bone);
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(181,134,42,0.08);
+}
+
+.pergunta-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--bone);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  padding: 12px 16px;
+  resize: none;
+  min-height: 80px;
+  outline: none;
+}
+
+.pergunta-textarea::placeholder { color: rgba(138,128,120,0.5); }
+
+.diario-salvar {
+  margin: 24px 24px 0;
+  width: calc(100% - 48px);
+  background: var(--latao);
+  color: var(--tinta);
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.diario-salvar:hover { background: #c9952f; }
+.diario-salvar:active { transform: scale(0.98); }
+
+.entradas-antigas {
+  padding: 24px;
+}
+
+.entradas-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--latao);
+  margin-bottom: 16px;
+}
+
+.entrada-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(181,134,42,0.08);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.entrada-data {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--pedra);
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+
+.entrada-preview {
+  font-size: 13px;
+  color: rgba(245,240,232,0.6);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════
+   PÁGINA 5 — METAS 6 MESES
+══════════════════════════════ */
+.metas-area-section {
+  padding: 8px 24px 0;
+}
+
+.metas-area-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid rgba(181,134,42,0.08);
+  cursor: pointer;
+}
+
+.metas-area-info { display: flex; align-items: center; gap: 12px; }
+.metas-area-icon { font-size: 20px; }
+
+.metas-area-nome {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--bone);
+}
+
+.metas-area-pct {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--pedra);
+}
+
+.metas-area-chevron {
+  color: var(--pedra);
+  font-size: 14px;
+  transition: transform 0.2s;
+}
+
+.metas-area-chevron.open { transform: rotate(90deg); }
+
+.metas-area-lista {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0 16px;
+}
+
+.metas-area-lista.open { display: flex; }
+
+.meta-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.meta-item-row:hover { background: rgba(181,134,42,0.06); }
+
+.meta-check-box {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--pedra);
+  border-radius: 4px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: transparent;
+  transition: all 0.2s;
+  margin-top: 1px;
+}
+
+.meta-item-row.done .meta-check-box {
+  background: var(--latao);
+  border-color: var(--latao);
+  color: var(--tinta);
+}
+
+.meta-item-row.done .meta-text-row {
+  text-decoration: line-through;
+  color: var(--pedra);
+}
+
+.meta-text-row { font-size: 13px; color: var(--bone); line-height: 1.5; flex: 1; }
+.meta-mes-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  background: rgba(181,134,42,0.12);
+  color: var(--latao);
+  padding: 2px 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+}
+
+/* ══════════════════════════════
+   NOTIFICAÇÕES BANNER
+══════════════════════════════ */
+.notif-banner {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: var(--latao);
+  color: var(--tinta);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 200;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+}
+
+.notif-banner.show { transform: translateY(0); }
+
+.notif-banner-text { font-size: 13px; font-weight: 500; }
+
+.notif-banner-close {
+  background: none;
+  border: none;
+  color: var(--tinta);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--carvao);
+  color: var(--bone);
+  border: 1px solid rgba(181,134,42,0.2);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: all 0.3s;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 150;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 48px 32px;
+  color: var(--pedra);
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+}
+
+/* ── SCROLL BAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(181,134,42,0.2); border-radius: 2px; }
+
+@media (max-width: 400px) {
+  .area-cards { grid-template-columns: 1fr; }
+  .habito-row { grid-template-columns: 1fr repeat(7, 28px); }
+  .habito-dot { width: 24px; height: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NOTIF BANNER -->
+<div class="notif-banner" id="notif-banner">
+  <span class="notif-banner-text" id="notif-text">Ativar notificações?</span>
+  <button class="notif-banner-close" onclick="fecharBanner()">×</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════
+     PÁGINA: DASHBOARD
+════════════════════════════ -->
+<div class="page active" id="dashboard">
+  <div class="page-header">
+    <p class="page-eyebrow">Hoje</p>
+    <h1 class="page-title">Bom <em id="saudacao">dia</em>, Leo</h1>
+    <p class="page-sub" id="frase-do-dia">Carregando...</p>
+  </div>
+
+  <div style="padding: 24px 24px 0;">
+    <div class="identidade-card">
+      <p class="identidade-card-label">Quem sou eu</p>
+      <p class="identidade-card-frase">"Sou um construtor de futuros que conecta pessoas, ideias e soluções com lealdade como base e fé como âncora."</p>
+    </div>
+  </div>
+
+  <div class="progress-ring-wrap">
+    <div class="ring-container">
+      <svg class="ring-svg" viewBox="0 0 140 140" width="160" height="160">
+        <circle class="ring-bg" cx="70" cy="70" r="65"/>
+        <circle class="ring-fill" id="ring-fill" cx="70" cy="70" r="65"/>
+      </svg>
+      <div class="ring-text">
+        <span class="ring-pct" id="ring-pct">0%</span>
+        <span class="ring-label">do dia</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="area-cards" id="area-cards"></div>
+
+  <div class="streak-row">
+    <div class="streak-box">
+      <div class="streak-numero" id="streak-atual">0</div>
+      <div class="streak-label">dias seguidos</div>
+    </div>
+    <div class="streak-box">
+      <div class="streak-numero" id="streak-melhor">0</div>
+      <div class="streak-label">melhor sequência</div>
+    </div>
+    <div class="streak-box">
+      <div class="streak-numero" id="total-dias">0</div>
+      <div class="streak-label">dias registrados</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PÁGINA: ROTINA
+════════════════════════════ -->
+<div class="page" id="rotina">
+  <div class="page-header">
+    <p class="page-eyebrow">Rotina Diária</p>
+    <h1 class="page-title">Meu <em>ritual</em></h1>
+    <p class="page-sub">Pequenas ações que constroem identidade.</p>
+  </div>
+
+  <div style="padding: 0 24px 0;">
+    <div class="turno-toggle">
+      <button class="turno-btn active" id="btn-manha" onclick="setTurno('manha')">☀️ Manhã</button>
+      <button class="turno-btn" id="btn-noite" onclick="setTurno('noite')">🌙 Noite</button>
+    </div>
+  </div>
+
+  <div class="rotina-progresso">
+    <div class="rotina-progresso-fill" id="rotina-prog-fill" style="width:0%"></div>
+  </div>
+
+  <div class="rotina-lista" id="rotina-lista"></div>
+</div>
+
+<!-- ════════════════════════════
+     PÁGINA: TRACKER
+════════════════════════════ -->
+<div class="page" id="tracker">
+  <div class="page-header">
+    <p class="page-eyebrow">Hábitos</p>
+    <h1 class="page-title"><em>Consistência</em> é identidade</h1>
+    <p class="page-sub">Cada marcação é um voto em quem você está se tornando.</p>
+  </div>
+
+  <div class="semana-nav">
+    <button onclick="navSemana(-1)">‹</button>
+    <span class="semana-label" id="semana-label">Esta semana</span>
+    <button onclick="navSemana(1)">›</button>
+  </div>
+
+  <div class="dias-row" id="dias-row"></div>
+
+  <div id="habitos-container"></div>
+</div>
+
+<!-- ════════════════════════════
+     PÁGINA: DIÁRIO
+════════════════════════════ -->
+<div class="page" id="diario">
+  <div class="page-header">
+    <p class="page-eyebrow">Diário</p>
+    <h1 class="page-title">Reflexão <em>diária</em></h1>
+    <p class="page-sub">5 linhas por dia constroem clareza ao longo do tempo.</p>
+  </div>
+
+  <p class="diario-data" id="diario-data"></p>
+
+  <div class="perguntas-lista" id="perguntas-lista"></div>
+
+  <button class="diario-salvar" onclick="salvarDiario()">Salvar reflexão de hoje</button>
+
+  <div class="entradas-antigas">
+    <p class="entradas-title">Reflexões anteriores</p>
+    <div id="entradas-lista"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     PÁGINA: METAS
+════════════════════════════ -->
+<div class="page" id="metas">
+  <div class="page-header">
+    <p class="page-eyebrow">6 Meses · 2026</p>
+    <h1 class="page-title">Meu <em>plano</em></h1>
+    <p class="page-sub">Metas por área da vida — toque para expandir.</p>
+  </div>
+
+  <div id="metas-container"></div>
+</div>
+
+<!-- ════════════════════════════
+     NAV BOTTOM
+════════════════════════════ -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="irPara('dashboard', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Início</span>
+  </button>
+  <button class="nav-btn" onclick="irPara('rotina', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+    <span>Rotina</span>
+  </button>
+  <button class="nav-btn" onclick="irPara('tracker', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Hábitos</span>
+  </button>
+  <button class="nav-btn" onclick="irPara('diario', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>Diário</span>
+  </button>
+  <button class="nav-btn" onclick="irPara('metas', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+    <span>Metas</span>
+  </button>
+</nav>
+
+<script>
+// ══════════════════════════════════════════
+// DADOS
+// ══════════════════════════════════════════
+
+const ROTINA = {
+  manha: [
+    { id:'m1', nome:'Oração de manhã', desc:'Antes de qualquer tela', tempo:'5 min', icone:'🙏' },
+    { id:'m2', nome:'Leitura bíblica', desc:'Um parágrafo ou texto do dia', tempo:'10 min', icone:'📖' },
+    { id:'m3', nome:'Revisão da identidade', desc:'"Sou um construtor fiel..."', tempo:'2 min', icone:'✦' },
+    { id:'m4', nome:'1 meta do dia', desc:'Qual é a única coisa que importa hoje?', tempo:'3 min', icone:'▲' },
+    { id:'m5', nome:'Movimento físico', desc:'Caminhada, alongamento ou exercício', tempo:'20 min', icone:'◈' },
+  ],
+  noite: [
+    { id:'n1', nome:'Bíblia antes de dormir', desc:'Sem celular. 15 minutos presentes.', tempo:'15 min', icone:'📖' },
+    { id:'n2', nome:'Diário de reflexão', desc:'Como foi o dia? O que aprendi?', tempo:'5 min', icone:'📝' },
+    { id:'n3', nome:'Revisar hábitos do dia', desc:'Marcar o que fiz no tracker', tempo:'2 min', icone:'✓' },
+    { id:'n4', nome:'Gratidão', desc:'3 coisas boas que aconteceram hoje', tempo:'2 min', icone:'✦' },
+    { id:'n5', nome:'Desligar telas', desc:'30 min antes de dormir — sem celular', tempo:'—', icone:'🌙' },
+  ]
+};
+
+const HABITOS = [
+  { id:'h_fe',   area:'Fé',         icone:'✦', itens:['Leitura bíblica','Oração','Campo/Congregação'] },
+  { id:'h_sau',  area:'Saúde',      icone:'◈', itens:['Movimento físico','Dormir cedo'] },
+  { id:'h_men',  area:'Mental',     icone:'◎', itens:['Diário','Sem redes 1h antes de dormir'] },
+  { id:'h_pro',  area:'Lmon',       icone:'▲', itens:['Trabalhou na Lmon','Conteúdo/Prospecção'] },
+  { id:'h_rel',  area:'Família',    icone:'◇', itens:['Tempo presente com família'] },
+  { id:'h_fin',  area:'Finanças',   icone:'◉', itens:['Registrou gastos'] },
+];
+
+const METAS_AREAS = [
+  { icone:'✦', area:'Fé & Congregação', metas:[
+    { mes:'Mês 1', texto:'Comparecer a todas as reuniões semanais' },
+    { mes:'Mês 1', texto:'Retomar saída no campo 1x por semana' },
+    { mes:'Mês 2', texto:'Estudo bíblico pessoal 3x por semana — 20 min' },
+    { mes:'Mês 3', texto:'Assumir uma responsabilidade na congregação' },
+    { mes:'Mês 6', texto:'Campo regularmente — 4x por mês como meta' },
+  ]},
+  { icone:'◈', area:'Saúde Física', metas:[
+    { mes:'Mês 1', texto:'Caminhar 20 min, 3x por semana' },
+    { mes:'Mês 2', texto:'Trocar uma refeição ruim por semana' },
+    { mes:'Mês 3', texto:'Iniciar atividade física regular' },
+    { mes:'Mês 5', texto:'Dormir antes da meia-noite 5x por semana' },
+  ]},
+  { icone:'◎', area:'Saúde Mental', metas:[
+    { mes:'Mês 1', texto:'Escrever 5 linhas por dia — sem julgamento' },
+    { mes:'Mês 2', texto:'1 conteúdo por semana sobre identidade/propósito' },
+    { mes:'Mês 3', texto:'Conversa honesta com alguém de confiança' },
+    { mes:'Mês 4', texto:'Reescrever a Declaração de Identidade com clareza' },
+    { mes:'Mês 6', texto:'Responder "quem sou eu" com convicção' },
+  ]},
+  { icone:'▲', area:'Lmon & Profissional', metas:[
+    { mes:'Mês 1', texto:'Definir 1 meta financeira concreta para a Lmon' },
+    { mes:'Mês 2', texto:'Fechar 1 novo cliente ou projeto' },
+    { mes:'Mês 3', texto:'Postar conteúdo de posicionamento 1x por semana' },
+    { mes:'Mês 4', texto:'Validar ImobiGest com 1 cliente pagante' },
+    { mes:'Mês 6', texto:'Carteira de clientes com receita previsível' },
+  ]},
+  { icone:'◇', area:'Família & Relacionamentos', metas:[
+    { mes:'Mês 1', texto:'1 momento por semana com família — sem celular' },
+    { mes:'Mês 2', texto:'Perguntar ativamente como as pessoas próximas estão' },
+    { mes:'Mês 3', texto:'Fazer algo concreto por alguém próximo' },
+    { mes:'Mês 6', texto:'Perguntar às pessoas próximas se perceberam mudança' },
+  ]},
+  { icone:'◉', area:'Finanças Pessoais', metas:[
+    { mes:'Mês 1', texto:'Anotar todos os gastos desta semana — só observar' },
+    { mes:'Mês 2', texto:'Criar orçamento mensal simples' },
+    { mes:'Mês 3', texto:'Eliminar 1 gasto desnecessário' },
+    { mes:'Mês 5', texto:'Ter guardado qualquer valor como reserva pessoal' },
+    { mes:'Mês 6', texto:'Hábito financeiro semanal consolidado' },
+  ]},
+];
+
+const PERGUNTAS_DIARIO = [
+  'Como estou me sentindo hoje, honestamente?',
+  'O que fiz hoje que está alinhado com quem quero ser?',
+  'O que poderia ter feito diferente?',
+  'Por que sou grato hoje?',
+  'Qual é a minha intenção para amanhã?',
+];
+
+const FRASES = [
+  'Identidade não é declaração — é repetição diária.',
+  'Confiança não vem antes da ação. Vem depois.',
+  'Cada promessa cumprida muda algo por dentro.',
+  'Construo, conecto e permaneço fiel.',
+  'Presença é acumulada — você constrói hoje, refina amanhã.',
+  'O que você repete, você se torna.',
+  'Pequenas provas diárias de comprometimento mudam uma vida.',
+  'Clareza gera direção. Direção gera confiança.',
+];
+
+// ══════════════════════════════════════════
+// ESTADO & STORAGE
+// ══════════════════════════════════════════
+
+function hojeKey() {
+  return new Date().toISOString().slice(0,10);
+}
+
+function load(key, def) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }
+  catch { return def; }
+}
+
+function save(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+let turnoAtual = 'manha';
+let semanaOffset = 0;
+let rotinaState = load('rotina_' + hojeKey(), {});
+let habitosState = load('habitos', {});
+let metasState = load('metas', {});
+let diarioState = load('diario', {});
+
+// ══════════════════════════════════════════
+// NAVEGAÇÃO
+// ══════════════════════════════════════════
+
+function irPara(pageId, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+  if(pageId === 'dashboard') renderDashboard();
+  if(pageId === 'tracker') renderTracker();
+  if(pageId === 'diario') renderDiario();
+  if(pageId === 'metas') renderMetas();
+}
+
+// ══════════════════════════════════════════
+// SAUDAÇÃO E FRASE
+// ══════════════════════════════════════════
+
+function initDashboardTextos() {
+  const h = new Date().getHours();
+  const s = h < 12 ? 'dia' : h < 18 ? 'tarde' : 'noite';
+  document.getElementById('saudacao').textContent = s;
+  const idx = new Date().getDay() % FRASES.length;
+  document.getElementById('frase-do-dia').textContent = '"' + FRASES[idx] + '"';
+}
+
+// ══════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════
+
+function renderDashboard() {
+  initDashboardTextos();
+
+  // Progresso total do dia (rotina manhã + noite)
+  const todosRotina = [...ROTINA.manha, ...ROTINA.noite];
+  const feitos = todosRotina.filter(r => rotinaState[r.id]).length;
+  const pct = todosRotina.length ? Math.round(feitos / todosRotina.length * 100) : 0;
+
+  document.getElementById('ring-pct').textContent = pct + '%';
+  const circ = 2 * Math.PI * 65;
+  document.getElementById('ring-fill').style.strokeDashoffset = circ - (circ * pct / 100);
+
+  // Cards de área (baseado nos hábitos de hoje)
+  const hoje = hojeKey();
+  const container = document.getElementById('area-cards');
+  container.innerHTML = '';
+  HABITOS.forEach(area => {
+    const total = area.itens.length;
+    const done = area.itens.filter((_,i) => {
+      const k = area.id + '_' + hoje + '_' + i;
+      return habitosState[k];
+    }).length;
+    const p = total ? Math.round(done/total*100) : 0;
+    const card = document.createElement('div');
+    card.className = 'area-card';
+    card.innerHTML = `
+      <div class="area-card-icon">${area.icone}</div>
+      <div class="area-card-nome">${area.area}</div>
+      <div class="mini-bar-outer"><div class="mini-bar-inner" style="width:${p}%"></div></div>
+      <div class="area-card-pct">${done}/${total}</div>
+    `;
+    card.onclick = () => irPara('tracker', document.querySelectorAll('.nav-btn')[2]);
+    container.appendChild(card);
+  });
+
+  // Streak
+  calcStreak();
+}
+
+function calcStreak() {
+  const dias = load('dias_registrados', []);
+  document.getElementById('total-dias').textContent = dias.length;
+
+  if (!dias.length) {
+    document.getElementById('streak-atual').textContent = 0;
+    document.getElementById('streak-melhor').textContent = 0;
+    return;
+  }
+
+  const sorted = [...dias].sort().reverse();
+  let atual = 0, melhor = 0, temp = 0;
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+
+  for (let i = 0; i < sorted.length; i++) {
+    const d = new Date(sorted[i]); d.setHours(0,0,0,0);
+    const diff = Math.round((hoje - d) / 86400000);
+    if (diff === i) { temp++; if (i===0) atual = temp; }
+    else { melhor = Math.max(melhor, temp); temp = 1; }
+  }
+  melhor = Math.max(melhor, temp, atual);
+  document.getElementById('streak-atual').textContent = atual;
+  document.getElementById('streak-melhor').textContent = melhor;
+}
+
+// ══════════════════════════════════════════
+// ROTINA
+// ══════════════════════════════════════════
+
+function setTurno(t) {
+  turnoAtual = t;
+  document.getElementById('btn-manha').classList.toggle('active', t==='manha');
+  document.getElementById('btn-noite').classList.toggle('active', t==='noite');
+  renderRotina();
+}
+
+function renderRotina() {
+  const lista = ROTINA[turnoAtual];
+  const container = document.getElementById('rotina-lista');
+  container.innerHTML = '';
+
+  lista.forEach(item => {
+    const done = !!rotinaState[item.id];
+    const el = document.createElement('div');
+    el.className = 'rotina-item' + (done ? ' done' : '');
+    el.innerHTML = `
+      <div class="rotina-check">${done ? '✓' : ''}</div>
+      <div class="rotina-info">
+        <div class="rotina-nome">${item.icone} ${item.nome}</div>
+        <div class="rotina-desc">${item.desc}</div>
+      </div>
+      <div class="rotina-tempo">${item.tempo}</div>
+    `;
+    el.onclick = () => toggleRotina(item.id, el);
+    container.appendChild(el);
+  });
+
+  updateRotinaProgress(lista);
+}
+
+function toggleRotina(id, el) {
+  rotinaState[id] = !rotinaState[id];
+  save('rotina_' + hojeKey(), rotinaState);
+  el.classList.toggle('done');
+  const check = el.querySelector('.rotina-check');
+  check.textContent = rotinaState[id] ? '✓' : '';
+  updateRotinaProgress(ROTINA[turnoAtual]);
+  registrarDia();
+  if (rotinaState[id]) mostrarToast('✓ ' + (ROTINA[turnoAtual].find(r=>r.id===id)?.nome || ''));
+}
+
+function updateRotinaProgress(lista) {
+  const feitos = lista.filter(r => rotinaState[r.id]).length;
+  const pct = lista.length ? feitos/lista.length*100 : 0;
+  document.getElementById('rotina-prog-fill').style.width = pct + '%';
+}
+
+// ══════════════════════════════════════════
+// TRACKER
+// ══════════════════════════════════════════
+
+function getSemana(offset) {
+  const hoje = new Date();
+  const diaSemana = hoje.getDay();
+  const inicioSemana = new Date(hoje);
+  inicioSemana.setDate(hoje.getDate() - diaSemana + (offset * 7));
+  inicioSemana.setHours(0,0,0,0);
+  const dias = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(inicioSemana);
+    d.setDate(inicioSemana.getDate() + i);
+    dias.push(d);
+  }
+  return dias;
+}
+
+function navSemana(dir) {
+  semanaOffset += dir;
+  renderTracker();
+}
+
+function renderTracker() {
+  const dias = getSemana(semanaOffset);
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const nomes = ['D','S','T','Q','Q','S','S'];
+
+  // Label semana
+  const inicio = dias[0].toLocaleDateString('pt-BR', {day:'2-digit', month:'short'});
+  const fim = dias[6].toLocaleDateString('pt-BR', {day:'2-digit', month:'short'});
+  document.getElementById('semana-label').textContent = inicio + ' – ' + fim;
+
+  // Row de dias
+  const diasRow = document.getElementById('dias-row');
+  diasRow.innerHTML = '';
+  dias.forEach((d, i) => {
+    const col = document.createElement('div');
+    col.className = 'dia-col';
+    const isHoje = d.getTime() === hoje.getTime();
+    col.innerHTML = `
+      <div class="dia-nome">${nomes[d.getDay()]}</div>
+      <div class="dia-num ${isHoje ? 'hoje' : ''}">${d.getDate()}</div>
+    `;
+    diasRow.appendChild(col);
+  });
+
+  // Hábitos
+  const container = document.getElementById('habitos-container');
+  container.innerHTML = '';
+
+  HABITOS.forEach(area => {
+    const title = document.createElement('p');
+    title.className = 'habito-section-title';
+    title.textContent = area.icone + ' ' + area.area;
+    container.appendChild(title);
+
+    const lista = document.createElement('div');
+    lista.className = 'habitos-lista';
+
+    area.itens.forEach((itemNome, itemIdx) => {
+      const row = document.createElement('div');
+      row.className = 'habito-row';
+
+      const nome = document.createElement('div');
+      nome.className = 'habito-nome-row';
+      nome.textContent = itemNome;
+      row.appendChild(nome);
+
+      dias.forEach((d) => {
+        const key = area.id + '_' + d.toISOString().slice(0,10) + '_' + itemIdx;
+        const isFuturo = d > hoje;
+        const marcado = habitosState[key];
+
+        const dot = document.createElement('div');
+        dot.className = 'habito-dot' + (marcado ? ' marcado' : '') + (isFuturo ? ' futuro' : '');
+        dot.textContent = marcado ? '✓' : '';
+
+        if (!isFuturo) {
+          dot.onclick = () => {
+            habitosState[key] = !habitosState[key];
+            save('habitos', habitosState);
+            dot.classList.toggle('marcado');
+            dot.textContent = habitosState[key] ? '✓' : '';
+            registrarDia();
+            if (habitosState[key]) mostrarToast('✓ ' + itemNome);
+          };
+        }
+
+        row.appendChild(dot);
+      });
+
+      lista.appendChild(row);
+    });
+
+    container.appendChild(lista);
+  });
+}
+
+// ══════════════════════════════════════════
+// DIÁRIO
+// ══════════════════════════════════════════
+
+function renderDiario() {
+  const hoje = hojeKey();
+  document.getElementById('diario-data').textContent =
+    new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+  const lista = document.getElementById('perguntas-lista');
+  lista.innerHTML = '';
+  const entrada = diarioState[hoje] || {};
+
+  PERGUNTAS_DIARIO.forEach((q, i) => {
+    const item = document.createElement('div');
+    item.className = 'pergunta-item';
+    item.innerHTML = `
+      <div class="pergunta-label">${q}</div>
+      <textarea class="pergunta-textarea" id="diario_q${i}" placeholder="Escreva aqui..." rows="3">${entrada['q'+i] || ''}</textarea>
+    `;
+    lista.appendChild(item);
+  });
+
+  renderEntradasAntigas();
+}
+
+function salvarDiario() {
+  const hoje = hojeKey();
+  const entrada = {};
+  PERGUNTAS_DIARIO.forEach((_, i) => {
+    const v = document.getElementById('diario_q'+i)?.value || '';
+    if (v.trim()) entrada['q'+i] = v;
+  });
+  diarioState[hoje] = entrada;
+  save('diario', diarioState);
+  registrarDia();
+  mostrarToast('Reflexão salva ✓');
+  renderEntradasAntigas();
+}
+
+function renderEntradasAntigas() {
+  const container = document.getElementById('entradas-lista');
+  container.innerHTML = '';
+  const chaves = Object.keys(diarioState).sort().reverse().filter(k => k !== hojeKey());
+
+  if (!chaves.length) {
+    container.innerHTML = '<p class="empty-state">Nenhuma reflexão anterior ainda.</p>';
+    return;
+  }
+
+  chaves.slice(0, 10).forEach(k => {
+    const entrada = diarioState[k];
+    const preview = Object.values(entrada).join(' ').trim();
+    if (!preview) return;
+    const card = document.createElement('div');
+    card.className = 'entrada-card';
+    const d = new Date(k + 'T12:00:00');
+    card.innerHTML = `
+      <div class="entrada-data">${d.toLocaleDateString('pt-BR', {weekday:'short', day:'numeric', month:'short', year:'numeric'})}</div>
+      <div class="entrada-preview">${preview}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════════
+// METAS
+// ══════════════════════════════════════════
+
+function renderMetas() {
+  const container = document.getElementById('metas-container');
+  container.innerHTML = '';
+
+  METAS_AREAS.forEach((area, aIdx) => {
+    const sec = document.createElement('div');
+    sec.className = 'metas-area-section';
+
+    const total = area.metas.length;
+    const done = area.metas.filter((_,mIdx) => metasState[aIdx+'_'+mIdx]).length;
+    const pct = total ? Math.round(done/total*100) : 0;
+
+    const header = document.createElement('div');
+    header.className = 'metas-area-header';
+    header.innerHTML = `
+      <div class="metas-area-info">
+        <span class="metas-area-icon">${area.icone}</span>
+        <span class="metas-area-nome">${area.area}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="metas-area-pct">${done}/${total}</span>
+        <span class="metas-area-chevron" id="chev_${aIdx}">›</span>
+      </div>
+    `;
+
+    const lista = document.createElement('div');
+    lista.className = 'metas-area-lista';
+    lista.id = 'meta_lista_' + aIdx;
+
+    area.metas.forEach((meta, mIdx) => {
+      const done = metasState[aIdx+'_'+mIdx];
+      const row = document.createElement('div');
+      row.className = 'meta-item-row' + (done ? ' done' : '');
+      row.innerHTML = `
+        <div class="meta-check-box">${done ? '✓' : ''}</div>
+        <span class="meta-text-row">${meta.texto}</span>
+        <span class="meta-mes-badge">${meta.mes}</span>
+      `;
+      row.onclick = () => {
+        const k = aIdx+'_'+mIdx;
+        metasState[k] = !metasState[k];
+        save('metas', metasState);
+        row.classList.toggle('done');
+        row.querySelector('.meta-check-box').textContent = metasState[k] ? '✓' : '';
+        if (metasState[k]) mostrarToast('Meta concluída ✓');
+        renderMetas();
+      };
+      lista.appendChild(row);
+    });
+
+    header.onclick = () => {
+      lista.classList.toggle('open');
+      document.getElementById('chev_'+aIdx).classList.toggle('open');
+    };
+
+    sec.appendChild(header);
+    sec.appendChild(lista);
+    container.appendChild(sec);
+  });
+}
+
+// ══════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════
+
+function registrarDia() {
+  const hoje = hojeKey();
+  const dias = load('dias_registrados', []);
+  if (!dias.includes(hoje)) {
+    dias.push(hoje);
+    save('dias_registrados', dias);
+  }
+}
+
+function mostrarToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ══════════════════════════════════════════
+// NOTIFICAÇÕES
+// ══════════════════════════════════════════
+
+function fecharBanner() {
+  document.getElementById('notif-banner').classList.remove('show');
+}
+
+async function solicitarNotificacoes() {
+  if (!('Notification' in window)) return;
+  if (Notification.permission === 'granted') {
+    agendarNotificacoes();
+    return;
+  }
+  if (Notification.permission !== 'denied') {
+    const perm = await Notification.requestPermission();
+    if (perm === 'granted') {
+      agendarNotificacoes();
+      mostrarToast('Notificações ativadas ✓');
+    }
+  }
+}
+
+function agendarNotificacoes() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+  // Verifica horários e dispara na hora certa
+  function verificarHorario() {
+    const agora = new Date();
+    const h = agora.getHours();
+    const m = agora.getMinutes();
+    const hojeKey_ = agora.toISOString().slice(0,10);
+    const notifKey = 'notif_' + hojeKey_;
+    const notifState = load(notifKey, {});
+
+    // Manhã: 7h00
+    if (h === 7 && m === 0 && !notifState.manha) {
+      new Notification('☀️ Rotina de manhã — Leo', {
+        body: 'Hora da sua rotina matinal. Começa com a oração.',
+        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="%23B5862A"/><text y=".9em" font-size="40" x="12">✦</text></svg>'
+      });
+      notifState.manha = true;
+      save(notifKey, notifState);
+    }
+
+    // Noite: 21h00
+    if (h === 21 && m === 0 && !notifState.noite) {
+      new Notification('🌙 Rotina de noite — Leo', {
+        body: 'Hora de abrir a Bíblia e registrar o diário.',
+        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="%23B5862A"/><text y=".9em" font-size="40" x="12">✦</text></svg>'
+      });
+      notifState.noite = true;
+      save(notifKey, notifState);
+    }
+
+    // Lembrete hábitos: 20h00
+    if (h === 20 && m === 0 && !notifState.habitos) {
+      new Notification('◈ Marcar hábitos do dia — Leo', {
+        body: 'Não esquece de registrar o que fez hoje.',
+      });
+      notifState.habitos = true;
+      save(notifKey, notifState);
+    }
+  }
+
+  // Roda a cada minuto
+  setInterval(verificarHorario, 60000);
+  verificarHorario();
+}
+
+function initNotificacoes() {
+  if (!('Notification' in window)) return;
+
+  if (Notification.permission === 'granted') {
+    agendarNotificacoes();
+    return;
+  }
+
+  if (Notification.permission === 'default') {
+    const banner = document.getElementById('notif-banner');
+    document.getElementById('notif-text').textContent = '🔔 Ativar lembretes de rotina (manhã, noite)?';
+    banner.classList.add('show');
+    banner.querySelector('.notif-banner-close').onclick = () => {
+      fecharBanner();
+      solicitarNotificacoes();
+    };
+    setTimeout(() => banner.classList.remove('show'), 8000);
+    // Clique no banner = aceitar
+    banner.onclick = (e) => {
+      if (e.target.classList.contains('notif-banner-close')) return;
+      fecharBanner();
+      solicitarNotificacoes();
+    };
+  }
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderDashboard();
+  renderRotina();
+  setTimeout(initNotificacoes, 1500);
+});
+</script>
+</body>
+</html>
